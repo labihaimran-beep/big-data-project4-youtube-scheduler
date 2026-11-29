@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}{{ 'Edit' if mode=='edit' else 'New' }} post{% endblock %}{% block body %}<h1>{{ 'Edit post' if mode=='edit' else 'Schedule a video' }}</h1>
+<div class="card"><video controls preload="metadata" src="{{ url_for('content.media', kind='video', rid=v['id']) }}" style="max-height:260px"></video></div>
+<div class="card"><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>YouTube title (max 100)</label><input name="title" maxlength="100" required value="{{ form.get('title','') }}">
+<label>Description (max 5000)</label><textarea name="description" maxlength="5000">{{ form.get('description','') }}</textarea>
+<label>Tags (comma separated)</label><input name="tags" value="{{ form.get('tags','') }}">
+<div class="row"><div><label>Visibility</label><select name="visibility">{% for o in ['private','unlisted','public'] %}<option {{ 'selected' if form.get('visibility','private')==o }}>{{ o }}</option>{% endfor %}</select></div>
+<div><label>Thumbnail (from this project's images)</label><select name="thumbnail_image_id"><option value="">Automatic</option>{% for t in thumbs %}<option value="{{ t['id'] }}" {{ 'selected' if form.get('thumbnail_image_id')|string==t['id']|string }}>{{ t['angle'] or t['filename'] }}</option>{% endfor %}</select></div></div>
+<label><input type="checkbox" name="made_for_kids" value="yes" style="width:auto" {{ 'checked' if form.get('made_for_kids')=='yes' }}> This video is made for kids (YouTube requires this declaration)</label>
+<h2>When to publish ({{ g.user['tz'] }})</h2><div class="row"><div><label>Date</label><input type="date" name="date" value="{{ form.get('date','') }}"></div><div><label>Time</label><input type="time" name="time" value="{{ form.get('time','') }}"></div></div>
+<p><button name="action" value="schedule">Schedule</button> <button class="sec" name="action" value="draft">Save as draft</button></p></form></div>{% endblock %}

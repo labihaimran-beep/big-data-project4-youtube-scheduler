@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block body %}<h1>Dashboard</h1>
+{% if not acct %}<div class="flash warn">No YouTube channel connected yet. <a href="{{ url_for('youtube.status') }}">Connect one</a> so scheduled videos can be published.</div>
+{% elif acct['status']!='connected' %}<div class="flash error">YouTube authorisation expired. <a href="{{ url_for('youtube.status') }}">Reconnect</a>, then retry failed posts.</div>{% endif %}
+<div class="grid stats">
+{% for k,l in [('scheduled','Scheduled'),('pending','Pending (drafts, in progress)'),('published','Successful'),('failed','Failed')] %}
+<div class="card stat"><b>{{ counts[k] }}</b><span>{{ l }}</span></div>{% endfor %}</div>
+<div class="card"><div class="row" style="align-items:center"><h2 style="margin:0">Posts</h2>
+<div style="text-align:right">{% for s in ['','scheduled','draft','publishing','published','failed'] %}<a class="btn {{ '' if flt==s else 'sec' }}" href="?status={{ s }}">{{ s or 'all' }}</a> {% endfor %}</div></div>
+{% if posts %}<table><tr><th>Title</th><th>Video</th><th>When ({{ g.user['tz'] }})</th><th>Status</th><th>YouTube</th><th></th></tr>
+{% for p in posts %}<tr><td><a href="{{ url_for('posts.detail', pid=p['id']) }}">{{ p['title'] }}</a></td><td class="mute">{{ p['vfile'] or 'deleted' }}</td>
+<td>{{ (p['published_at'] if p['status']=='published' else p['publish_at'])|local }}</td><td><span class="badge b-{{ p['status'] }}">{{ p['status'] }}</span>{% if p['status']=='failed' %}<div class="cap err">{{ p['error'] }}</div>{% endif %}</td>
+<td>{% if p['youtube_url'] %}<a href="{{ p['youtube_url'] }}" rel="noopener" target="_blank">watch</a>{% else %}—{% endif %}</td>
+<td>{% if p['status'] in ('draft','scheduled','failed') %}<a href="{{ url_for('posts.edit', pid=p['id']) }}">edit</a>{% endif %}</td></tr>{% endfor %}</table>
+{% else %}<p class="mute">No posts yet. {% if nvideos %}Open a <a href="{{ url_for('content.videos') }}">video</a> and choose “Schedule”.{% else %}Create a <a href="{{ url_for('content.projects') }}">project</a>, then upload a <a href="{{ url_for('content.videos') }}">video</a>.{% endif %}</p>{% endif %}</div>{% endblock %}

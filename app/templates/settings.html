@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Settings{% endblock %}{% block body %}<h1>Settings</h1><div class="card" style="max-width:480px"><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<p>Account: <b>{{ g.user['email'] }}</b></p><label>Time zone</label><select name="tz">{% for t in tzs %}<option {{ 'selected' if t==g.user['tz'] }}>{{ t }}</option>{% endfor %}{% if g.user['tz'] not in tzs %}<option selected>{{ g.user['tz'] }}</option>{% endif %}</select>
+<p><button>Save</button></p></form></div>{% endblock %}

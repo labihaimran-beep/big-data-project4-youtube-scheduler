@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Register{% endblock %}{% block body %}<div class="card" style="max-width:420px;margin:auto"><h1>Create an account</h1>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Email</label><input name="email" type="email" value="{{ email }}" required>
+<label>Password</label><input name="password" type="password" minlength="10" required><div class="cap">At least 10 characters, with letters and digits.</div>
+<label>Repeat password</label><input name="password2" type="password" required>
+<label>Your time zone (schedule times are entered in this zone)</label><select name="tz">{% for t in tzs %}<option {{ 'selected' if t=='Asia/Karachi' }}>{{ t }}</option>{% endfor %}</select>
+<p><button>Register</button></p></form></div>{% endblock %}

@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{% endblock %} · Video Scheduler</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+{% if yt_mock %}<div class="demo">DEMO MODE — YouTube is simulated; nothing is uploaded to a real channel. Storage: {{ storage_name }}.</div>{% endif %}
+<header><nav><a class="brand" href="{{ url_for('auth.index') }}">▶ Video Scheduler</a>
+{% if g.user %}<a href="{{ url_for('content.dashboard') }}">Dashboard</a><a href="{{ url_for('content.projects') }}">Projects</a><a href="{{ url_for('content.videos') }}">Videos</a><a href="{{ url_for('youtube.status') }}">YouTube</a><a href="{{ url_for('auth.settings') }}">Settings</a>
+<form class="inline" method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sec">Log out</button></form>
+{% else %}<a href="{{ url_for('auth.login') }}">Log in</a><a href="{{ url_for('auth.register') }}">Register</a>{% endif %}</nav></header>
+<main>{% for cat, m in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}{% block body %}{% endblock %}</main><script src="{{ url_for('static', filename='app.js') }}"></script></body></html>

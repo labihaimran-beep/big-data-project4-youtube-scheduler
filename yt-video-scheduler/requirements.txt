@@ -1,0 +1,5 @@
+Flask>=3.0
+requests>=2.31
+cryptography>=42
+pytest>=8        # tests only
+gunicorn>=22     # production only

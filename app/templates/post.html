@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}{{ p['title'] }}{% endblock %}{% block body %}<h1>{{ p['title'] }} <span class="badge b-{{ p['status'] }}">{{ p['status'] }}</span></h1>
+<div class="card"><table><tr><th>Publish time</th><td>{{ p['publish_at']|local }} ({{ g.user['tz'] }})</td></tr><tr><th>Visibility</th><td>{{ p['visibility'] }}</td></tr><tr><th>Video</th><td>{% if v %}<a href="{{ url_for('content.video', vid=v['id']) }}">{{ v['label'] or v['filename'] }}</a>{% else %}deleted{% endif %}</td></tr>
+<tr><th>Tags</th><td>{{ p['tags'] or '—' }}</td></tr><tr><th>Attempts</th><td>{{ p['attempts'] }}</td></tr>
+{% if p['youtube_url'] %}<tr><th>YouTube link</th><td><a href="{{ p['youtube_url'] }}" target="_blank" rel="noopener">{{ p['youtube_url'] }}</a></td></tr>{% endif %}
+{% if p['error'] %}<tr><th>Last error</th><td class="err">{{ p['error'] }}</td></tr>{% endif %}</table><pre style="white-space:pre-wrap">{{ p['description'] }}</pre>
+<p>{% if p['status'] in ('draft','scheduled','failed') %}<a class="btn sec" href="{{ url_for('posts.edit', pid=p['id']) }}">Edit / reschedule</a>
+<form class="inline" method="post" action="{{ url_for('posts.publish_now', pid=p['id']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Publish now</button></form>{% endif %}
+{% if p['status']=='scheduled' %}<form class="inline" method="post" action="{{ url_for('posts.unschedule', pid=p['id']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sec">Unschedule</button></form>{% endif %}
+{% if p['status']=='failed' %}<form class="inline" method="post" action="{{ url_for('posts.retry', pid=p['id']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Retry</button></form>{% endif %}
+{% if p['status']!='publishing' %}<form class="inline" method="post" action="{{ url_for('posts.delete', pid=p['id']) }}" data-confirm="Delete this post?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="bad">Delete</button></form>{% endif %}</p></div>
+<h2>History</h2><div class="card">{% for e in events %}<div><span class="mute">{{ e['at']|local('%d %b %H:%M:%S') }}</span> {{ e['message'] }}</div>{% else %}<span class="mute">No events.</span>{% endfor %}</div>{% endblock %}

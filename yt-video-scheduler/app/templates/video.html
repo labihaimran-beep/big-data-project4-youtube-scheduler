@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}{{ v['filename'] }}{% endblock %}{% block body %}<h1>{{ v['label'] or v['filename'] }}</h1>
+<div class="card"><video controls preload="metadata" src="{{ url_for('content.media', kind='video', rid=v['id']) }}"></video><p class="mute">{{ v['filename'] }} · {{ v['size']|size }} · {{ v['content_type'] }}</p>
+<a class="btn" href="{{ url_for('posts.new', vid=v['id']) }}">Schedule / create post</a>
+<form class="inline" method="post" action="{{ url_for('content.video_delete', vid=v['id']) }}" data-confirm="Delete this video?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="bad">Delete video</button></form></div>
+<h2>Posts using this video</h2><div class="card">{% for p in posts %}<div><a href="{{ url_for('posts.detail', pid=p['id']) }}">{{ p['title'] }}</a> <span class="badge b-{{ p['status'] }}">{{ p['status'] }}</span></div>{% else %}<span class="mute">None yet.</span>{% endfor %}</div>{% endblock %}

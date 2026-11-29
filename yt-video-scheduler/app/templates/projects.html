@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Projects{% endblock %}{% block body %}<h1>Projects</h1>
+<div class="card"><h2 style="margin-top:0">New project</h2><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="row"><div><label>Project name</label><input name="name" required maxlength="100"></div><div><label>Product name</label><input name="product_name" maxlength="100"></div></div>
+<label>Product description (used as the default video description)</label><textarea name="description" maxlength="2000"></textarea>
+<label>Default tags (comma separated)</label><input name="default_tags" maxlength="300"><p><button>Create project</button></p></form></div>
+<div class="grid">{% for p in projects %}<a class="card" style="text-decoration:none;color:inherit" href="{{ url_for('content.project', pid=p['id']) }}"><b>{{ p['name'] }}</b><div class="mute">{{ p['product_name'] }}</div><div class="cap">{{ p['nimg'] }} images · {{ p['nvid'] }} videos</div></a>{% else %}<p class="mute">No projects yet.</p>{% endfor %}</div>{% endblock %}

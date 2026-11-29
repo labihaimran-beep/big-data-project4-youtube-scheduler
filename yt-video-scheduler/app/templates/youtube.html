@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}YouTube{% endblock %}{% block body %}<h1>YouTube channel</h1><div class="card">
+{% if acct %}<p>Connected channel: <b>{{ acct['channel_title'] }}</b> {% if acct['mock'] %}<span class="badge">demo</span>{% endif %}<br><span class="mute">Status: {{ acct['status'] }} · connected {{ acct['connected_at']|local }}</span></p>
+{% if acct['status']!='connected' %}<p class="err">Authorisation expired. Reconnect to resume publishing.</p>{% endif %}
+<a class="btn" href="{{ url_for('youtube.connect') }}">{{ 'Reconnect' if acct['status']!='connected' else 'Switch channel' }}</a>
+<form class="inline" method="post" action="{{ url_for('youtube.disconnect') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="bad">Disconnect and delete token</button></form>
+{% else %}<p>No channel connected. You will be sent to Google to grant permission; this app never sees your Google password.</p><a class="btn" href="{{ url_for('youtube.connect') }}">Connect YouTube</a>{% endif %}</div>
+<div class="card"><h2 style="margin-top:0">What this app can do with your channel</h2><ul>{% for s in scopes %}<li><code>{{ s.rsplit('/',1)[-1] }}</code></li>{% endfor %}</ul>
+<p class="mute">Uploads only (and reading your channel name). Tokens are stored encrypted and can be revoked here or at myaccount.google.com/permissions. Google may keep videos from unverified API projects private until the project passes an audit.</p></div>{% endblock %}
